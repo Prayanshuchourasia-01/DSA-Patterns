@@ -20,3 +20,45 @@ class Solution {
         return res;
     }
 };
+
+
+
+// CODE CHEF SOLUTION 
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	// your code goes here
+    int T;
+    cin>>T;
+    while(T--){
+        int N;
+        cin>>N;
+        vector<int>A(N);
+        for(int i=0;i<N;i++){
+            cin>>A[i];
+        }
+        
+        int i = 0 ;
+        int j = 0;
+        while(j<N){
+            if(A[i]==A[j]){
+                j++;
+            }
+            else if(A[i]!=A[j]){
+                i++;
+                A[i]=A[j];
+            }
+        }
+        cout<<i+1<<endl;
+        
+        for(int k = 0 ;k<=i;k++){
+            cout<<A[k]<<" ";
+        }
+        cout<<endl;
+        
+        
+    }
+    return 0;
+}
